@@ -10,8 +10,7 @@ Require Import List Bool NArith Psatz (*Int63*) ZArith Nnat.
 (*------------------------------Neg------------------------------*)
 
 
-(* -x = t <=> True *)
-
+(* True <=> (exists x, -x = t) *)
 Theorem bvneg_eq : forall (n : N), forall (t : bitvector),
   (size t) = n -> iff 
     True 
@@ -25,13 +24,94 @@ Proof.
 Qed.
 
 
+(* True <=> (exists x, -x != t) *)
+Theorem bvneg_neq : forall (n : N), forall (t : bitvector), 
+  (size t) = n -> iff
+    True
+    (exists (x : bitvector), size x = n /\ bv_eq (bv_neg x) t = false).
+Proof.
+Admitted.
+
+
+(* t != 0 <=> (exists x, -x <u t) *)
+Theorem bvneg_bvult : forall (n : N), forall (t : bitvector), 
+  (size t) = n -> iff
+    (bv_eq t (zeros n) = false)
+    (exists (x : bitvector), size x = n /\ bv_ult (bv_neg x) t = true).
+Proof. 
+Admitted.
+
+
+(* t != ~0 <=> (exists x, -x >u t) *)
+Theorem bvneg_bvugt : forall (n : N), forall (t : bitvector),
+  (size t) = n -> iff
+    (bv_eq t (bv_not (zeros n)) = false)
+    (exists (x : bitvector), size x = n /\ bv_ugt (bv_neg x) t = true).
+Proof.
+Admitted.
+
+
+(* True <=> (exists x, -x <=u t) *)
+Theorem bvneg_bvule : forall (n : N), forall (t : bitvector),
+  (size t) = n -> iff
+    True
+    (exists (x : bitvector), size x = n /\ bv_ule (bv_neg x) t = true).
+Proof.
+Admitted.
+
+
+(* True <=> (exists x, -x >=u t) *)
+Theorem bvneg_bvuge : forall (n : N), forall (t : bitvector),
+  (size t) = n -> iff
+    True
+    (exists (x : bitvector), size x = n /\ bv_uge (bv_neg x) t = true).
+Proof.
+Admitted.
+
+
+(* t != min_s <=> (exists x, -x <s t) *)
+Theorem bvneg_bvslt : forall (n : N), forall (t : bitvector),
+  (size t) = n -> iff
+    (bv_eq t (signed_min n) = false)
+    (exists (x : bitvector), size x = n /\ bv_slt (bv_neg x) t = true).
+Proof.
+Admitted.
+
+
+(* t != max_s <=> (exists x, -x >s t) *)
+Theorem bvneg_sgt : forall (n : N), forall (t : bitvector),
+  (size t) = n -> iff
+    (bv_eq t (signed_max n) = false)
+    (exists (x : bitvector), size x = n /\ bv_sgt (bv_neg x) t = true).
+Proof.
+Admitted.
+
+
+(* True <=> (exists x, -x <=s t) *)
+Theorem bvneg_sle : forall (n : N), forall (t : bitvector),
+  (size t) = n -> iff
+    True
+    (exists (x : bitvector), size x = n /\ bv_sle (bv_neg x) t = true).
+Proof.
+Admitted.
+
+
+(* True <=> (exists x, -x >=s t) *)
+Theorem bvneg_sge : forall (n : N), forall (t : bitvector),
+  (size t) = n -> iff
+    True
+    (exists (x : bitvector), size x = n /\ bv_sge (bv_neg x) t = true).
+Proof.
+Admitted.
+
+
 (*------------------------------------------------------------*)
 
 
 (*------------------------------Not------------------------------*)
 
 
-(* ~x = t <=> True *)
+(* True <=> (exists x, ~x = t) *)
 Theorem bvnot_eq : forall (n : N), forall (t : bitvector),
  (size t) = n -> iff
     True
@@ -43,6 +123,87 @@ Proof.
     - apply bv_not_involutive.
   + easy.
 Qed.
+
+
+(* True <=> (exists x, ~x != t) *)
+Theorem bvnot_neq : forall (n : N), forall (t : bitvector),
+ (size t) = n -> iff
+    True
+    (exists (x : bitvector), size x = n /\ bv_eq (bv_not x) t = false).
+Proof.
+Admitted.
+
+
+(* t != 0 <=> (exists x, ~x <u t) *)
+Theorem bvnot_bvult : forall (n : N), forall (t : bitvector), 
+  (size t) = n -> iff
+    (bv_eq t (zeros n) = false)
+    (exists (x : bitvector), size x = n /\ bv_ult (bv_not x) t = true).
+Proof. 
+Admitted.
+
+
+(* t != ~0 <=> (exists x, ~x >u t) *)
+Theorem bvnot_bvugt : forall (n : N), forall (t : bitvector),
+  (size t) = n -> iff
+    (bv_eq t (bv_not (zeros n)) = false)
+    (exists (x : bitvector), size x = n /\ bv_ugt (bv_not x) t = true).
+Proof.
+Admitted.
+
+
+(* True <=> (exists x, ~x <=u t) *)
+Theorem bvnot_bvule : forall (n : N), forall (t : bitvector),
+  (size t) = n -> iff
+    True
+    (exists (x : bitvector), size x = n /\ bv_ule (bv_not x) t = true).
+Proof.
+Admitted.
+
+
+(* True <=> (exists x, ~x >=u t) *)
+Theorem bvnot_bvuge : forall (n : N), forall (t : bitvector),
+  (size t) = n -> iff
+    True
+    (exists (x : bitvector), size x = n /\ bv_uge (bv_not x) t = true).
+Proof.
+Admitted.
+
+
+(* t != min_s <=> (exists x, ~x <s t) *)
+Theorem bvnot_bvslt : forall (n : N), forall (t : bitvector),
+  (size t) = n -> iff
+    (bv_eq t (signed_min n) = false)
+    (exists (x : bitvector), size x = n /\ bv_slt (bv_not x) t = true).
+Proof.
+Admitted.
+
+
+(* t != max_s <=> (exists x, ~x >s t) *)
+Theorem bvnot_sgt : forall (n : N), forall (t : bitvector),
+  (size t) = n -> iff
+    (bv_eq t (signed_max n) = false)
+    (exists (x : bitvector), size x = n /\ bv_sgt (bv_not x) t = true).
+Proof.
+Admitted.
+
+
+(* True <=> (exists x, ~x <=s t) *)
+Theorem bvnot_sle : forall (n : N), forall (t : bitvector),
+  (size t) = n -> iff
+    True
+    (exists (x : bitvector), size x = n /\ bv_sle (bv_not x) t = true).
+Proof.
+Admitted.
+
+
+(* True <=> (exists x, ~x >=s t) *)
+Theorem bvnot_sge : forall (n : N), forall (t : bitvector),
+  (size t) = n -> iff
+    True
+    (exists (x : bitvector), size x = n /\ bv_sge (bv_not x) t = true).
+Proof.
+Admitted.
 
 
 (*------------------------------------------------------------*)
@@ -64,6 +225,51 @@ Proof. intros n s t Hs Ht.
        - destruct A as (x, (Hx, A)). rewrite <- A.
          now rewrite (@bv_and_comm n x s Hx Hs), (@bv_and_idem1 s x n Hs Hx).
 Qed.
+
+
+(* s != 0 v t != 0 <=> (exists x, x & s != t) *)
+Theorem bvand_neq : forall (n : N), forall (s t : bitvector),
+  (size s) = n -> (size t) = n -> iff
+    ((bv_eq s (zeros n) = false) \/ (bv_eq t (zeros n) = false))
+    (exists (x : bitvector), (size x) = n /\ bv_eq (bv_and x s) t = false).
+Proof.
+Admitted.
+
+
+(* t != 0 <=> (exists x, x & s <u t) *)
+Theorem bvand_ult : forall (n : N), forall (s t : bitvector),
+  (size s) = n -> (size t) = n -> iff
+    (bv_eq t (zeros n) = false)
+    (exists (x : bitvector), (size x) = n /\ bv_ult (bv_and x s) t = true).
+Proof.
+Admitted.
+
+
+(* t <u s <=> (exists x, x & s >u t) *)
+Theorem bvand_ugt : forall (n : N), forall (s t : bitvector),
+  (size s) = n -> (size t) = n -> iff
+    (bv_ult t s = true)
+    (exists (x : bitvector), (size x) = n /\ bv_ugt (bv_and x s) t = true).
+Proof.
+Admitted.
+
+
+(* True <=> (exists x, x & s <=u t) *)
+Theorem bvand_ule : forall (n : N), forall (s t : bitvector),
+  (size s) = n -> (size t) = n -> iff
+    True
+    (exists (x : bitvector), (size x) = n /\ bv_ule (bv_and x s) t = true).
+Proof. 
+Admitted.
+
+
+(* s >=u t <=> (exists x, x & s >=u t) *)
+Theorem bvand_uge : forall (n : N), forall (s t : bitvector),
+  (size s) = n -> (size t) = n -> iff
+    (bv_uge s t = true)
+    (exists (x : bitvector), (size x) = n /\ bv_uge (bv_and x s) t = true).
+Proof.
+Admitted.
 
 
 (* ~(-t) & s <s t <=> (exists x, x & s <s t) *)
@@ -122,6 +328,7 @@ Proof.
 Qed.
 
 
+(* t <s s & max_s <=> (exists x, x & s >s t) *)
 Theorem bvand_sgt : forall (n : N), forall (s t : bitvector),
   (size s) = n -> (size t) = n -> iff
   (bv_slt t (bv_and s (signed_max n)) = true)
@@ -140,7 +347,7 @@ Proof.
 Qed.
 
 
-(* s >=u t & mins <=> (exists x, x & s <=s t) *)
+(* s >=u t & min_s <=> (exists x, x & s <=s t) *)
 Theorem bvand_sle : forall (n : N) (s t : bitvector),
   size s = n -> size t = n -> iff
   (bv_uge s (bv_and t (signed_min n)) = true)
@@ -225,7 +432,7 @@ Qed.
 (*------------------------------Or------------------------------*)
 
 
-(* t & s = t <=> (exists x, x | s = t) *)
+(* t | s = t <=> (exists x, x | s = t) *)
 Theorem bvor_eq : forall (n : N), forall (s t : bitvector), 
   (size s) = n -> (size t) = n -> iff 
     ((bv_or t s) = t)
@@ -236,6 +443,51 @@ Proof. intros n s t Hs Ht.
        - destruct A as (x, (Hx, A)). rewrite <- A.
          now rewrite (@bv_or_idem2 x s n Hx Hs).
 Qed.
+
+
+(* s != ~0 \/ t != ~0 <=> (exists x, x | s != t) *)
+Theorem bvor_neq : forall (n : N), forall (s t : bitvector),
+  (size s) = n -> (size t) = n -> iff
+    (bv_eq s (bv_not (zeros n)) = false \/ bv_eq t (bv_not (zeros n)) = false)
+    (exists (x : bitvector), (size x) = n /\ bv_eq (bv_or x s) t = false).
+Proof.
+Admitted.
+
+
+(* s <u t <=> (exists x, x | s <u t) *)
+Theorem bvor_ult : forall (n : N), forall (s t : bitvector),
+  (size s) = n -> (size t) = n -> iff
+    (bv_ult s t = true)
+    (exists (x : bitvector), (size x) = n /\ bv_ult (bv_or x s) t = true).
+Proof.
+Admitted.
+
+
+(* t <u ~0 <=> (exists x, x | s >u t ) *)
+Theorem bvor_ugt : forall (n : N), forall (s t : bitvector),
+  (size s) = n -> (size t) = n -> iff
+    (bv_ult t (bv_not (zeros n)) = true)
+    (exists (x : bitvector), (size x) = n /\ bv_ugt (bv_or x s) t = true).
+Proof.
+Admitted.
+
+
+(* t >=u s <=> (exists x, x | s <=u t) *)
+Theorem bvor_ule : forall (n : N), forall (s t : bitvector),
+  (size s) = n -> (size t) = n -> iff
+    (bv_uge t s = true)
+    (exists (x : bitvector), (size x) = n /\ bv_ule (bv_or x s) t = true).
+Proof.
+Admitted.
+
+
+(* True <=> (exists x, x | s >=u t) *)
+Theorem bvor_uge : forall (n : N), forall (s t : bitvector),
+  (size s) = n -> (size t) = n -> iff
+    True
+    (exists (x : bitvector), (size x) = n /\ bv_uge (bv_or x s) t = true).
+Proof.
+Admitted.
 
 
 (* ~(s - t) | s <s t <=> (exists x, x | s <s t) *)
@@ -257,7 +509,7 @@ Proof.
 Qed.
 
 
-(* t <s s | smax <=> (exists x, x | s >s t) *)
+(* t <s s | max_s <=> (exists x, x | s >s t) *)
 Theorem bvor_sgt : forall (n : N), forall (s t : bitvector), 
   (size s) = n -> (size t) = n -> iff 
     (exists (x : bitvector), (size x = n) /\ (bv_sgt (bv_or x s) t = true)) 
@@ -287,12 +539,11 @@ Proof.
 Qed.
 
 
-(* t >=s (s | signed_min) <=> (exists x, x | s <=s t) *)
+(* t >=s (s | min_s) <=> (exists x, x | s <=s t) *)
 Theorem bvor_sle : forall (n : N), forall (s t : bitvector),
     (size s) = n -> (size t) = n -> iff
       ((bv_sge t (bv_or s (signed_min n))) = true)
-      (exists (x : bitvector),
-          (size x = n) /\
+      (exists (x : bitvector), (size x = n) /\
           ((bv_sle (bv_or x s) t) = true)).
 Proof.
   intros n s t Hs Ht. assert (H_cases : (0 < n \/ n = 0)%N) by lia.
@@ -327,11 +578,10 @@ Qed.
 
 
 (* s >=s s & t <=> (exists x, x | s >=s t) *)
-Theorem bvor_sge :
-  forall (n : N), forall (s t : bitvector), (size s) = n -> (size t) = n ->
-    iff
-      ((bv_sge s (bv_and s t)) = true)
-      (exists (x : bitvector), (size x = n) /\
+Theorem bvor_sge : forall (n : N), forall (s t : bitvector), 
+  (size s) = n -> (size t) = n -> iff
+    ((bv_sge s (bv_and s t)) = true)
+    (exists (x : bitvector), (size x = n) /\
           ((bv_sge (bv_or x s) t) = true)).
 Proof.
   intros n s t H_size_s H_size_t.
@@ -394,7 +644,7 @@ Proof. intros n s t Hs Ht.
 Qed.
 
 
-(* t != 0 or s <u size(s) => (exists x, x << s != t) *)
+(* t != 0 \/ s <u size(s) => (exists x, x << s != t) *)
 Theorem bvshl_neq_ltr: forall (n : N), forall (s t : bitvector), 
   (size s) = n -> (size t) = n ->
     bv_eq t (zeros (size t)) = false \/ 
@@ -462,7 +712,7 @@ Proof.
 Qed. 
 
 
-(* (exists x, x << s != t) => t != 0 or s <u size(s) *)
+(* (exists x, x << s != t) => t != 0 \/ s <u size(s) *)
 Theorem bvshl_neq_rtl: forall (n : N), forall (s t : bitvector), 
   (size s) = n -> (size t) = n ->
     (exists (x : bitvector), (size x = n) /\ bv_eq (bv_shl x s) t = false) ->
@@ -489,6 +739,7 @@ Proof.
 Qed.
 
 
+(* t != 0 \/ s <u size(s) <=> (exists x, x << s != t) *)
 Theorem bvshl_neq: forall (n : N), forall (s t : bitvector), 
   (size s) = n -> (size t) = n -> iff
     (bv_eq t (zeros (size t)) = false \/ 
@@ -501,7 +752,16 @@ Proof.
 Qed.
 
 
-(* (t <u (~0 << s)) <=> (exists x, x << s >u t) *)
+(* t != 0 <=> (exists x, x << s <u t) *)
+Theorem bvshl_ult : forall (n : N), forall (s t : bitvector),
+  (size s) = n -> (size t) = n -> iff
+    (bv_eq t (zeros n) = false)
+    (exists (x : bitvector), (size x) = n /\ bv_ult (bv_shl x s) t = true).
+Proof.
+Admitted.
+
+
+(* t <u (~0 << s) <=> (exists x, x << s >u t) *)
 Theorem bvshl_ugt : forall (n : N), forall (s t : bitvector),
   (size s) = n -> (size t) = n -> iff
     (bv_ult t (bv_shl (bv_not (zeros (size s))) s) = true)
@@ -527,7 +787,16 @@ Proof.
 Qed.
 
 
-(* ~0 << s >=u t <=> x << s >= t *)
+(* True <=> (exists x, x << s <=u t) *)
+Theorem bvshl_ule : forall (n : N), forall (s t : bitvector),
+  (size s) = n -> (size t) = n -> iff
+    True
+    (exists (x : bitvector), (size x) = n /\ bv_ule (bv_shl x s) t = true).
+Proof.
+Admitted.
+
+
+(* ~0 << s >=u t <=> (exists x, x << s >=u t) *)
 Theorem bvshl_uge : forall (n : N), forall (s t : bitvector),
   (size s) = n -> (size t) = n -> iff
     (bv_uge (bv_shl (bv_not (zeros (size s))) s) t = true)
@@ -544,7 +813,7 @@ Proof.
 Qed.
 
 
-(* (mins >> s) << s <s t <=> (exists x, x << s <s t) *)
+(* (min_s >> s) << s <s t <=> (exists x, x << s <s t) *)
 Theorem bvshl_slt : forall (n : N), forall (s t : bitvector),
   (size s) = n -> (size t) = n -> iff
     (bv_slt (bv_shl (bv_shr (signed_min n) s) s) t = true)
@@ -581,7 +850,7 @@ Proof.
 Qed.
 
 
-(* t <s (maxs << s) & maxs <=> (exists x, x << s >s t) *)
+(* t <s (max_s << s) & max_s <=> (exists x, x << s >s t) *)
 Theorem bvshl_sgt : forall (n : N), forall (s t : bitvector),
   (size s) = n -> (size t) = n -> iff
     (bv_slt t (bv_and (bv_shl (signed_max n) s) (signed_max n)) = true)
@@ -657,7 +926,6 @@ Theorem bvshl_sle : forall (n : N), forall (s t : bitvector),
 Proof.
   intros n s t Hn Hs Ht.
   split.
-
   - (* Forward: LHS → RHS. Witness: bv_shr (signed_min n) s *)
     intro HLHS.
     exists (bv_shr (signed_min n) s).
@@ -812,8 +1080,7 @@ Qed.
 (* (exists i, s << i = t) <=> (exists x, s << x = t) *)
 Theorem bvshl_eq2 : forall (n : N), forall (s t : bitvector), 
   (size s) = n -> (size t) = n -> iff
-    (exists (i : nat), 
-      ((bv_shl s (nat2bv i (size s))) = t))
+    (exists (i : nat), bv_shl s (nat2bv i (size s)) = t)
     (exists (x : bitvector), (size x = n) /\ (bv_shl s x = t)).
 Proof. split; intros.
        - destruct H1 as (i, H1).
@@ -828,6 +1095,51 @@ Proof. split; intros.
          rewrite N2Nat.id. unfold size in *.
          rewrite H, <- H1, Nat2N.id. now rewrite N2List_list2N.
 Qed.
+
+
+(* s != 0 \/ t != 0 <=> (exists x, s << x != t) *)
+Theorem bvshl_neq2 : forall (n : N), forall (s t : bitvector),
+  (size s) = n -> (size t) = n -> iff
+    (bv_eq s (zeros n) = false \/ bv_eq t (zeros n) = false)
+    (exists (x : bitvector), (size x) = n /\ bv_eq (bv_shl s x) t = false).
+Proof.
+Admitted.
+
+
+(* t != 0 <=> (exists x, s << x <u t) *)
+Theorem bvshl_ult2 : forall (n : N), forall (s t : bitvector),
+  (size s) = n -> (size t) = n -> iff
+    (bv_eq t (zeros n) = false)
+    (exists (x : bitvector), (size x) = n /\ bv_ult (bv_shl s x) t = false).
+Proof.
+Admitted.
+
+
+(* (exists i, (s << i) >u t) <=> (exists x, s << x >u t) *)
+Theorem bvshl_ugt2 : forall (n : N), forall (s t : bitvector),
+  (size s) = n -> (size t) = n -> iff
+    (exists (i : nat), bv_ugt (bv_shl s (nat2bv i (size s))) t = true)
+    (exists (x : bitvector), (size x) = n /\ bv_ugt (bv_shl s x) t = true).
+Proof.
+Admitted.
+
+
+(* True <=> (exists x, s << x <=u t) *)
+Theorem bvshl_ule2 : forall (n : N), forall (s t : bitvector),
+  (size s) = n -> (size t) = n -> iff
+    True
+    (exists (x : bitvector), (size x) = n /\ bv_ule (bv_shl s x) t = true).
+Proof.
+Admitted.
+
+
+(* (exists i, (s << i) >=u t) <=> (exists x, s << x >=u t) *)
+Theorem bvshl_uge2 : forall (n : N), forall (s t : bitvector),
+  (size s) = n -> (size t) = n -> iff
+    (exists (i : nat), bv_uge (bv_shl s (nat2bv i (size s))) t = true)
+    (exists (x : bitvector), (size x) = n /\ bv_uge (bv_shl s x) t = true).
+Proof.
+Admitted.
 
 
 (* min_s << s <u t + min_s <=> (exists x, s << x <s t) *)
@@ -912,7 +1224,17 @@ Proof.
       * exfalso. apply Hadd_ne. exact (eq_sym Heq).
 Qed.
 
-(* t >> s <u mins <=> (exists x, s << x <=s t) *)
+
+(* (exists i, (s << i) >s t ) <=> (exists x, s << x >s t) *)
+Theorem bvshl_sgt2 : forall (n : N), forall (s t : bitvector),
+  (size s) = n -> (size t) = n -> iff
+    (exists (i : nat), bv_sgt (bv_shl s (nat2bv i (size s))) t = true)
+    (exists (x : bitvector), (size x) = n /\ bv_sgt (bv_shl s x) t = true).
+Proof.
+Admitted.
+
+
+(* t >> s <u min_s <=> (exists x, s << x <=s t) *)
 Theorem bvshl_sle2 : forall (n : N), forall (s t : bitvector),
   (0 < n)%N -> (size s) = n -> (size t) = n -> iff
     (bv_ult (bv_shr t s) (signed_min n) = true)
@@ -975,6 +1297,15 @@ Proof.
 Qed.
 
 
+(* (exists i, (s << i) >=s t) <=> (exists x, s << x >=s t) *)
+Theorem bvshl_sge2 : forall (n : N), forall (s t : bitvector),
+  (size s) = n -> (size t) = n -> iff
+    (exists (i : nat), bv_sge (bv_shl s (nat2bv i (size s))) t = true)
+    (exists (x : bitvector), (size x) = n /\ bv_sge (bv_shl s x) t = true).
+Proof.
+Admitted.
+
+
 (*------------------------------------------------------------*)
 
 
@@ -1006,6 +1337,24 @@ Proof. intros n s t Hs Ht.
          rewrite N.eqb_refl.
          now rewrite shr_n_shl_a.
 Qed.
+
+
+(* t != 0 \/ s <u size(s) <=> (exists s, x >> s != t) *)
+Theorem bvshr_neq : forall (n : N), forall (s t : bitvector),
+  (size s) = n -> (size t) = n -> iff
+    (bv_eq t (zeros n) = false \/ bv_ult s (nat2bv (N.to_nat (size s)) (size s)) = true)
+    (exists (x : bitvector), (size x) = n /\ bv_eq (bv_shr x s) t = false).
+Proof.
+Admitted.
+
+
+(* t != 0 <=> (exists x, x >> s <u t) *)
+Theorem bvshr_ult : forall (n : N), forall (s t : bitvector),
+  (size s) = n -> (size t) = n -> iff
+    (bv_eq t (zeros n) = false)
+    (exists (x : bitvector), (size x) = n /\ bv_ult (bv_shr x s) t = true).
+Proof.
+Admitted.
 
 
 (* (t <u (~s >> s)) => (exists x, (x >> s) >u t) *)
@@ -1084,6 +1433,42 @@ Proof.
 Qed.
 
 
+(* (t <u (~s >> s)) <=> (exists x, (x >> s) >u t) *)
+Theorem bvshr_ugt : forall (n : N), forall (s t : bitvector),
+  (size s) = n -> (size t) = n -> iff
+    (bv_ult t (bv_shr (bv_not s) s) = true)
+    (exists (x : bitvector), (size x) = n /\ bv_ugt (bv_shl x s) t = true).
+Proof.
+Admitted.
+
+
+(* True <=> (exists x, x >> s <=u t) *)
+Theorem bvshr_ule : forall (n : N), forall (s t : bitvector),
+  (size s) = n -> (size t) = n -> iff
+    True
+    (exists (x : bitvector), (size x) = n /\ bv_ule (bv_shr x s) t = true).
+Proof.
+Admitted.
+
+
+(* (t << s) >> s = t <=> (exists x, x >> s >=u t) *)
+Theorem bvshr_uge : forall (n : N), forall (s t : bitvector),
+  (size s) = n -> (size t) = n -> iff
+    (bv_shr (bv_shl t s) s = t)
+    (exists (x : bitvector), (size x) = n /\ bv_uge (bv_shr x s) t = true).
+Proof.
+Admitted.
+
+
+(* ~(-t) >> s <s t <=> (exists x, x >> s <s t) *)
+Theorem bvshr_slt : forall (n : N), forall (s t : bitvector),
+  (size s) = n -> (size t) = n -> iff
+    (bv_slt (bv_shr (bv_not (bv_neg t)) s) t = true)
+    (exists (x : bitvector), (size x) = n /\ bv_slt (bv_shr x s) t = true).
+Proof.
+Admitted.
+
+
 (* t <s (max_s << s) >> s <=> (exists x, x >> s >s t) *)
 Theorem bvshr_sgt : forall (n : N), forall (s t : bitvector),
   (size s) = n -> (size t) = n -> iff
@@ -1143,6 +1528,15 @@ Proof.
 Qed.
 
 
+(* t >=s t >> s <=> (exists x, x >> s <=s t) *)
+Theorem bvshr_sle : forall (n : N), forall (s t : bitvector),
+  (size s) = n -> (size t) = n -> iff
+    (bv_sge t (bv_shr t s) = true)
+    (exists (x : bitvector), (size x) = n /\ bv_sle (bv_shr x s) t = true).
+Proof.
+Admitted.
+
+
 (* s != 0 => ~0 >> s >=s t <=> (exists x, x >> s >=s t) *)
 Theorem bvshr_sge : forall (n : N), forall (s t : bitvector),
   (size s) = n -> (size t) = n -> iff
@@ -1197,11 +1591,10 @@ Qed.
 (*--------------------Logical right shift 2--------------------*)
 
 
-(* (exists x, s >> x = t) <=> (exists i, s >> i = t) *)
+(* (exists i, s >> i = t) <=> (exists x, s >> x = t) *)
 Theorem bvshr_eq2 : forall (n : N), forall (s t : bitvector), 
   (size s) = n -> (size t) = n -> iff 
-    (exists (i : nat), 
-      ((bv_shr s (nat2bv i (size s))) = t))
+    (exists (i : nat), bv_shr s (nat2bv i (size s)) = t)
     (exists (x : bitvector), (size x = n) /\ bv_shr s x = t).
 Proof. split; intros.
        - destruct H1 as (i, H1).
@@ -1231,6 +1624,89 @@ Proof. split; intros.
 Qed.
 
 
+(* s != 0 \/ t != 0 <=> (exists x, s >> x != t) *)
+Theorem bvshr_neq2 : forall (n : N), forall (s t : bitvector),
+  (size s) = n -> (size t) = n -> iff
+    (bv_eq s (zeros n) = false \/ bv_eq t (zeros n) = false)
+    (exists (x : bitvector), (size x) = n /\ bv_eq (bv_shr s x) t = false).
+Proof.
+Admitted.
+
+
+(* t != 0 <=> (exists x, s >> x <u t) *)
+Theorem bvshr_ult2 : forall (n : N), forall (s t : bitvector),
+  (size s) = n -> (size t) = n -> iff
+    (bv_eq t (zeros n) = false)
+    (exists (x : bitvector), (size x) = n /\ bv_ult (bv_shr s x) t = true).
+Proof.
+Admitted.
+
+
+(* t <u s <=> (exists x, s >> x >u t) *)
+Theorem bvshr_ugt2 : forall (n : N), forall (s t : bitvector),
+  (size s) = n -> (size t) = n -> iff
+    (bv_ult t s = true)
+    (exists (x : bitvector), (size x) = n /\ bv_ugt (bv_shr s x) t = true).
+Proof.
+Admitted.
+
+
+(* True <=> (exists x, s >> x <=u t) *)
+Theorem bvshr_ule2 : forall (n : N), forall (s t : bitvector),
+  (size s) = n -> (size t) = n -> iff
+    True
+    (exists (x : bitvector), (size x) = n /\ bv_ule (bv_shr s x) t = true).
+Proof.
+Admitted.
+
+
+(* s >=u t <=> (exists x, s >> x >=u t) *)
+Theorem bvshr_uge2 : forall (n : N), forall (s t : bitvector),
+  (size s) = n -> (size t) = n -> iff
+    (bv_uge s t = true)
+    (exists (x : bitvector), (size x) = n /\ bv_uge (bv_shr s x) t = true).
+Proof.
+Admitted. 
+
+
+(* s <s t \/ 0 <s t <=> (exists x, s >> x <s t) *)
+Theorem bvshr_slt2 : forall (n : N), forall (s t : bitvector),
+  (size s) = n -> (size t) = n -> iff
+    (bv_slt s t = true \/ bv_slt (zeros n) t = true)
+    (exists (x : bitvector), (size x) = n /\ bv_slt (bv_shr s x) t = true).
+Proof.
+Admitted.
+
+
+(* (s <s 0 => s >> 1 >s t) /\ (s >=s 0 => s >s t) <=> (exists x, s >> x >s t) *)
+Theorem bvsht_sgt2 : forall (n : N), forall (s t : bitvector),
+  (size s) = n -> (size t) = n -> iff
+    ((bv_slt s (zeros n) = true -> bv_sgt (bv_shr s (one n)) t  = true) /\
+     (bv_sge s (zeros n) = true -> bv_sgt s t = true))
+    (exists (x : bitvector), (size x) = n /\ bv_slt (bv_shr s x) t = true).
+Proof.
+Admitted.
+
+
+(* t <u min_s \/ t >=s s <=> (exists x, s >> x <=s t) *)
+Theorem bvshr_sle2 : forall (n : N), forall (s t : bitvector),
+  (size s) = n -> (size t) = n -> iff
+    (bv_ult t (signed_min n) = true \/ bv_sge t s = true)
+    (exists (x : bitvector), (size x) = n /\ bv_sle (bv_shr s x) t = true).
+Proof.
+Admitted.
+
+
+(* (s <s 0 => s >> 1 >=s t) /\ (s >=s 0 => s >=s t) <=> (exists x, s >> x >=s t) *)
+Theorem bvshr_sge2 : forall (n : N), forall (s t : bitvector),
+  (size s) = n -> (size t) = n -> iff
+    ((bv_slt s (zeros n) = true -> bv_sge (bv_shr s (one n)) t = true) /\
+     (bv_sge s (zeros n) = true -> bv_sge s t = true))
+    (exists (x : bitvector), (size x) = n /\ bv_sge (bv_shr s x) t = true).
+Proof.
+Admitted.
+
+
 (*------------------------------------------------------------*)
 
 
@@ -1238,8 +1714,8 @@ Qed.
 
 
 (* (s <u size(s) => (t << s) >>a s = t) 
-    and 
-    (s >=u size(s) => (t = ~0 or t = 0)) 
+    /\ 
+    (s >=u size(s) => (t = ~0 \/ t = 0)) 
       <=>
     (exists x, x >>a s = t) *)
 Theorem bvashr_eq : forall (n : N), forall (s t : bitvector),
@@ -1376,7 +1852,52 @@ Proof.
 Qed.
 
 
-(* mins >>a s <s t <=> (exists x, x >>a s <s t) *)
+(* T <=> (exists x, x >>a s != t) *)
+Theorem bvashr_neq : forall (n : N), forall (s t : bitvector),
+  (size s) = n -> (size t) = n -> iff
+    True
+    (exists (x : bitvector), (size x) = n /\ bv_eq (bv_ashr x s) t = false).
+Proof.
+Admitted.
+
+
+(* t != 0 <=> (exists x, x >>a s <u t) *)
+Theorem bvashr_ult : forall (n : N), forall (s t : bitvector),
+  (size s) = n -> (size t) = n -> iff
+    (bv_eq t (zeros n) = false)
+    (exists (x : bitvector), (size x) = n /\ bv_ult (bv_ashr x s) t = true).
+Proof.
+Admitted.
+
+
+(* t <u ~0 <=> (exists x, x >>a s >u t) *)
+Theorem bvashr_ugt : forall (n : N), forall (s t : bitvector),
+  (size s) = n -> (size t) = n -> iff
+    (bv_ult t (bv_not (zeros n)) = true)
+    (exists (x : bitvector), (size x) = n /\ bv_ugt (bv_ashr x s) t = true).
+Proof.
+Admitted.
+
+
+(* True <=> (exists x, x >>a s <=u t) *)
+Theorem bvashr_ule : forall (n : N), forall (s t : bitvector),
+  (size s) = n -> (size t) = n -> iff
+    True
+    (exists (x : bitvector), (size x) = n /\ bv_ule (bv_ashr x s) t = true).
+Proof.
+Admitted.
+
+
+(* True <=> (exists x, x >>a s >=u t) *)
+Theorem bvashr_uge : forall (n : N), forall (s t : bitvector),
+  (size s) = n -> (size t) = n -> iff
+    True
+    (exists (x : bitvector), (size x) = n /\ bv_uge (bv_ashr x s) t = true).
+Proof.
+Admitted.
+
+
+(* min_s >>a s <s t <=> (exists x, x >>a s <s t) *)
 Theorem bvashr_slt : forall (n : N), forall (s t : bitvector),
   (size s) = n -> (size t) = n -> iff
     (bv_slt (bv_ashr (signed_min n) s) t = true)
@@ -1400,7 +1921,16 @@ Proof.
 Qed.
 
 
-(* t >=s ~(max_s >> s) <=> exists x, x >>a s <=s t *)
+(* t <s max_s >> s <=> (exists x, x >>a s >s t) *)
+Theorem bvashr_sgt : forall (n : N), forall (s t : bitvector),
+  (size s) = n -> (size t) = n -> iff
+    (bv_slt t (bv_shr (signed_max n) s) = true)
+    (exists (x : bitvector), (size x) = n /\ bv_slt (bv_ashr x s) t = true).
+Proof.
+Admitted.
+
+
+(* t >=s ~(max_s >> s) <=> (exists x, x >>a s <=s t) *)
 Theorem bvashr_sle:
   forall (n : N) (t s : bitvector), size t = n -> size s = n -> iff
       (bv_sge t (bv_not (bv_shr (signed_max n) s)) = true)
@@ -1434,6 +1964,15 @@ Proof.
 Qed.
 
 
+(* max_s >> s >=s t <=> (exists x, x >>a s >=s t) *)
+Theorem bvashr_sge : forall (n : N), forall (s t : bitvector),
+  (size s) = n -> (size t) = n -> iff
+    (bv_sge (bv_shr (signed_max n) s) t = true)
+    (exists (x : bitvector), (size x) = n /\ bv_sge (bv_ashr x s) t = true).
+Proof.
+Admitted.
+
+
 (*------------------------------------------------------------*)
 
 
@@ -1462,7 +2001,17 @@ Proof. split; intros.
 Qed.
 
 
-(* ((s <u t \/ s >=s 0) /\ t != 0) <=> (exists x, (s >>a x) <u t) *)
+(* (t != 0 \/ s != 0) /\ (t != ~0 \/ s != ~0) <=> (exists x, s >>a x != t) *)
+Theorem bvashr_neq2 : forall (n : N), forall (s t : bitvector),
+  (size s) = n -> (size t) = n -> iff
+    ((bv_eq t (zeros n) = false \/ bv_eq s (zeros n) = false) /\
+     bv_eq t (bv_not (zeros n)) = false \/ (bv_eq s (bv_not (zeros n)) = false))
+    (exists (x : bitvector), (size x) = n /\ bv_eq (bv_ashr s x) t = false).
+Proof.
+Admitted.
+
+
+(* (s <u t \/ s >=s 0) /\ t != 0 <=> (exists x, s >>a x <u t) *)
 Theorem bvashr_ult2_ltr : forall (n : N), forall (s t : bitvector),
    (size s) = n -> (size t) = n ->
      (((bv_ult s t = true) \/ (bv_slt s (zeros (size s))) = false) /\
@@ -1793,7 +2342,7 @@ Proof. split.
 Qed.
 
 
-(* ((s <s (s >> !t)) \/ (t <u s)) <=> (exists x, (s >>a x) >u t) *)
+(* s <s (s >> ~t) \/ t <u s <=> (exists x, s >>a x >u t) *)
 Theorem bvashr_ugt2_ltr: forall (n : N), forall (s t : bitvector),
   (size s) = n -> (size t) = n -> 
     ((bv_slt s (bv_shr_a s (bv_not t)) = true) \/ (bv_ult t s = true)) ->
@@ -2194,11 +2743,11 @@ Proof. split.
 Qed.
 
 
-(* (s <u min(s) \/ t >= s) <=> s >>a x <= t *)
+(* s <u min(s) \/ t >=u s <=> (exists x, s >>a x <=u t) *)
 Theorem bvashr_ule2 : forall (n : N), forall (s t : bitvector),
   (size s) = n -> (size t) = n -> iff
-    ((bv_ult s (signed_min n) = true) \/ (bv_uge t s = true))
-    (exists (x : bitvector), (size x) = n /\ 
+    (bv_ult s (signed_min n) = true \/ bv_uge t s = true)
+    (exists (x : bitvector), size x = n /\ 
       bv_ule (bv_ashr s x) t = true).
 Proof.
   intros n s t Hs Ht. split.
@@ -2250,11 +2799,11 @@ Proof.
 Qed.
 
 
-(* s >=u ~s \/ s >= t <=> s >>a x >= t *)  
+(* s >=u ~s \/ s >=u t <=> (exists x, s >>a x >=u t) *)
 Theorem bvashr_uge2 : forall (n : N), forall (s t : bitvector),
   (size s) = n -> (size t) = n -> iff
-    ((bv_uge s (bv_not s) = true) \/ (bv_uge s t = true))
-    (exists (x : bitvector), (size x = n) /\ (bv_uge (bv_ashr_a s x) t = true)).
+    (bv_uge s (bv_not s) = true \/ bv_uge s t = true)
+    (exists (x : bitvector), size x = n /\ bv_uge (bv_ashr_a s x) t = true).
 Proof.
   intros n s t Hs Ht. split.
   + intros H. destruct H.
@@ -2356,7 +2905,7 @@ Theorem bvashr_sgt2 : forall (n : N), forall (s t : bitvector),
   (size s) = n -> (size t) = n -> iff
     (bv_slt t (bv_and s (signed_max n)) = true /\
      bv_slt t (bv_or s (signed_max n)) = true)
-    (exists (x : bitvector), (size x = n) /\ ((bv_slt t (bv_ashr s x)) = true)).
+    (exists (x : bitvector), size x = n /\ bv_slt t (bv_ashr s x) = true).
 Proof.
   intros n s t Hs Ht.
   split.
@@ -2447,7 +2996,7 @@ Qed.
 Theorem bvashr_sle2 : forall (n : N), forall (s t : bitvector),
   (size s) = n -> (size t) = n -> iff
     (bv_sge t (zeros n) = true \/ bv_sge t s = true)
-    (exists (x : bitvector), (size x = n) /\ ((bv_sle (bv_ashr s x) t) = true)).
+    (exists (x : bitvector), size x = n /\ bv_sle (bv_ashr s x) t = true).
 Proof.
   intros n s t Hs Ht.
   rewrite (bv_sge_iff_sle t (zeros n)).
@@ -2490,14 +3039,23 @@ Proof.
 Qed.
 
 
+(* t >=u ~t \/ s >=s t <=> (exists x, s >>a x >=s t) *)
+Theorem bvashr_sge2 : forall (n : N), forall (s t : bitvector),
+  (size s) = n -> (size t) = n -> iff
+    (bv_uge t (bv_not t) = true \/ bv_sge s t = true)
+    (exists (x : bitvector), size x = n /\ bv_sge (bv_ashr s x) t = true).
+Proof.
+Admitted.
+
+
 (*------------------------------------------------------------*)
 
 
 (*--------------------------Addition--------------------------*)
 
 
-(* T <=> (exists x, x + s = t) *)
-Theorem bvadd : forall (n : N), forall (s t : bitvector), 
+(* True <=> (exists x, x + s = t) *)
+Theorem bvadd_eq : forall (n : N), forall (s t : bitvector), 
   (size s) = n -> (size t) = n -> iff 
     True
     (exists (x : bitvector), (size x = n) /\ ((bv_add x s) = t)).
@@ -2511,14 +3069,95 @@ Proof.
     - easy.
 Qed.
 
-(* Equivalent to bvadd *)
-Theorem bvadd_e: forall (n : N),
+(* Equivalent to bvadd_eq *)
+Theorem bvadd_eq': forall (n : N),
   forall (s t : bitvector), (size s) = n /\ (size t) = n ->
   exists (x : bitvector), (size x) = n /\ (bv_add x s) = t.
 Proof. intros n s t (Hs, Ht).
   exists (bv_subt' t s).
   split; [exact (bv_subt'_size Ht Hs) | exact (bv_add_subst_opp Ht Hs)].
 Qed.
+
+
+(* True <=> (exists x, x + s != t) *)
+Theorem bvadd_neq : forall (n : N), forall (s t : bitvector),
+  (size s) = n -> (size t) = n -> iff
+    True
+    (exists (x : bitvector), (size x) = n /\ bv_eq (bv_add x s) t = false).
+Proof.
+Admitted.
+
+
+(* t != 0 <=> (exists x, x + s <u t) *)
+Theorem bvadd_ult : forall (n : N), forall (s t : bitvector),
+  (size s) = n -> (size t) = n -> iff
+    (bv_eq t (zeros n) = false)
+    (exists (x : bitvector), (size x) = n /\ bv_ult (bv_add x s) t = true).
+Proof.
+Admitted.
+
+
+(* t != ~0 <=> (exists x, x + s >u t) *)
+Theorem bvadd_ugt : forall (n : N), forall (s t : bitvector),
+  (size s) = n -> (size t) = n -> iff
+    (bv_eq t (bv_not (zeros n)) = false)
+    (exists (x : bitvector), (size x) = n /\ bv_ugt (bv_add x s) t = true).
+Proof.
+Admitted.
+
+
+(* True <=> (exists x, x + s <=u t) *)
+Theorem bvadd_ule : forall (n : N), forall (s t : bitvector),
+  (size s) = n -> (size t) = n -> iff
+    True
+    (exists (x : bitvector), (size x) = n /\ bv_ule (bv_add x s) t = true).
+Proof.
+Admitted.
+
+
+(* True <=> (exists x, x + s >=u t) *)
+Theorem bvadd_uge : forall (n : N), forall (s t : bitvector),
+  (size s) = n -> (size t) = n -> iff
+    True
+    (exists (x : bitvector), (size x) = n /\ bv_uge (bv_add x s) t = true).
+Proof.
+Admitted.
+
+
+(* t != min_s <=> (exists x, x + s <s t) *)
+Theorem bvadd_slt : forall (n : N), forall (s t : bitvector),
+  (size s) = n -> (size t) = n -> iff
+    (bv_eq t (signed_min n) = false)
+    (exists (x : bitvector), (size x) = n /\ bv_slt (bv_add x s) t = true).
+Proof.
+Admitted.
+
+
+(* t != max_s <=> (exists x, x + s >s t) *)
+Theorem bvadd_sgt : forall (n : N), forall (s t : bitvector),
+  (size s) = n -> (size t) = n -> iff
+    (bv_eq t (signed_max n) = false)
+    (exists (x : bitvector), (size x) = n /\ bv_slt (bv_add x s) t = true).
+Proof.
+Admitted.
+
+
+(* True <=> (exists x, x + s <=s t) *)
+Theorem bvadd_sle : forall (n : N), forall (s t : bitvector),
+  (size s) = n -> (size t) = n -> iff
+    True
+    (exists (x : bitvector), (size x) = n /\ bv_sle (bv_add x s) t = true).
+Proof.
+Admitted.
+
+
+(* True <=> (exists x, x + s >=s t) *)
+Theorem bvadd_sge : forall (n : N), forall (s t : bitvector),
+  (size s) = n -> (size t) = n -> iff
+    True
+    (exists (x : bitvector), (size x) = n /\ bv_sge (bv_add x s) t = true).
+Proof.
+Admitted.
 
 
 (*------------------------------------------------------------*)
@@ -2532,7 +3171,7 @@ Qed.
 Theorem bvmult_eq : forall (n : N), forall (s t : bitvector),
   (size s) = n -> (size t) = n -> iff
     (bv_and (bv_or (bv_neg s) s) t = t)
-    (exists (x : bitvector), (size x = n) /\ (bv_mult x s = t)).
+    (exists (x : bitvector), size x = n /\ bv_mult x s = t).
 Proof.
   intros n s t Hs Ht.
   destruct (@zeros_one_factorization s).
@@ -2638,11 +3277,20 @@ Proof.
 Qed.
 
 
+(* t != 0 <=> (exists x, x * s <u t) *)
+Theorem bvmult_ult : forall (n : N), forall (s t : bitvector),
+  (size s) = n -> (size t) = n -> iff
+    (bv_eq t (zeros n) = false)
+    (exists (x : bitvector), (size x) = n /\ bv_ult (bv_mult x s) t = true).
+Proof.
+Admitted.
+
+
 (* t <u (-s | s) <=> (exists x, x * s >u t) *)
 Theorem bvmult_ugt : forall (n : N), forall (s t : bitvector),
   (size s) = n -> (size t) = n -> iff
     (bv_ult t (bv_or (bv_neg s) s) = true)
-    (exists (x : bitvector), (size x = n) /\ (bv_ugt (bv_mult x s) t = true)).
+    (exists (x : bitvector), size x = n /\ bv_ugt (bv_mult x s) t = true).
 Proof.
   intros n s t Hs Ht.
   split; intro A.
@@ -2683,6 +3331,15 @@ Proof.
       * now apply bv_neg_size.
       * easy.
 Qed.
+
+
+(* True <=> (exists x, x * s <=u t) *)
+Theorem bvmult_ule : forall (n : N), forall (s t : bitvector),
+  (size s) = n -> (size t) = n -> iff
+    True
+    (exists (x : bitvector), (size x) = n /\ bv_ule (bv_mult x s) t = true).
+Proof.
+Admitted.
 
 
 (* (-s | s) >=u t <=> (exists x, x * s >=u t) *)
@@ -2734,8 +3391,7 @@ Qed.
 
 (* ~(-t) & (-s | s) <s t <=> (exists x, x * s <s t) *)
 Theorem bvmult_slt : forall (n : N) (s t : bitvector),
-  size s = n -> size t = n ->
-  iff
+  size s = n -> size t = n -> iff
     (exists (x : bitvector), size x = n /\ bv_slt (bv_mult x s) t = true)
     (bv_slt (bv_and (bv_not (bv_neg t)) (bv_or (bv_neg s) s)) t = true).
 Proof.
@@ -2871,10 +3527,9 @@ Qed.
 
 (* ~(s = 0 /\ t <s s) <=> (exists x, x * s <=s t) *)
 Theorem bvmult_sle : forall (n : N) (s t : bitvector),
-  size s = n -> size t = n ->
-  iff
+  size s = n -> size t = n -> iff
     (exists (x : bitvector), size x = n /\ bv_sle (bv_mult x s) t = true)
-    (~ (s = zeros n /\ bv_slt t s = true)).
+    (~(s = zeros n /\ bv_slt t s = true)).
 Proof.
   intros n s t Hs Ht.
   split.
@@ -2923,8 +3578,7 @@ Qed.
 
 (* (-s | s) & max_s >=s t <=> (exists x, x * s >=s t) *)
 Theorem bvmult_sge: forall (n : N) (s t : bitvector),
-  size s = n -> size t = n ->
-  iff
+  size s = n -> size t = n -> iff
     (exists (x : bitvector), size x = n /\ bv_sge (bv_mult x s) t = true)
     (bv_sge (bv_and (bv_or (bv_neg s) s) (signed_max n)) t = true).
 Proof.
@@ -2958,15 +3612,57 @@ Qed.
 
 (*-----------------------Division 1---------------------------*)
 
-(* (s * t) / t & s = s <=> (exists x, x /u s >=u t) *)
+
+(* (s * t) /u s = t <=> (exists x, x /u s = t) *)
+Theorem bvudiv_eq : forall (n : N), forall (s t : bitvector),
+  (size s) = n -> (size t) = n -> iff
+    (bv_eq (bv_udiv (bv_mult s t) s) t = true)
+    (exists (x : bitvector), (size x) = n /\ bv_eq (bv_udiv x s) t = true).
+Proof.
+Admitted.
+
+
+(* s != 0 \/ t != ~0 <=> (exists x, x /u s != t) *)
+Theorem bvudiv_neq : forall (n : N), forall (s t : bitvector),
+  (size s) = n -> (size t) = n -> iff
+    (bv_eq s (zeros n) = false \/ bv_eq t (bv_not (zeros n)) = false)
+    (exists (x : bitvector), (size x) = n /\ bv_eq (bv_udiv x s) t = false).
+Proof.
+Admitted.
+
+
+(* 0 <u s /\ 0 <u t <=> (exists x, x /u s <u t) *)
+Theorem bvudiv_ult : forall (n : N), forall (s t : bitvector),
+  (size s) = n -> (size t) = n -> iff
+    (bv_ult (zeros n) s = true /\ bv_ult (zeros n) t = true)
+    (exists (x : bitvector), (size x) = n /\ bv_ult (bv_udiv x s) t = true).
+Proof.
+Admitted.
+
+
+(* ~0 /u s >u t <=> (exists x, x /u s >u t) *)
+Theorem bvudiv_ugt : forall (n : N), forall (s t : bitvector),
+  (size s) = n -> (size t) = n -> iff
+    (bv_ugt (bv_udiv (bv_not (zeros n)) s) t = true)
+    (exists (x : bitvector), (size x) = n /\ bv_ugt (bv_udiv x s) t = true).
+Proof.
+Admitted.
+
+
+(* s | t >=u ~(-s) <=> (exists x, x /u s <=u t) *)
+Theorem bvudiv_ule : forall (n : N), forall (s t : bitvector),
+  (size s) = n -> (size t) = n -> iff
+    (bv_uge (bv_or s t) (bv_not (bv_neg s)) = true)
+    (exists (x : bitvector), (size x) = n /\ bv_ule (bv_udiv x s) t = true).
+Proof.
+Admitted.
+
+
+(* (s * t) /u t & s = s <=> (exists x, x /u s >=u t) *)
 Theorem bvudiv_uge : forall (n : N) (s t : bitvector),
-  size s = n -> size t = n ->
-  iff
+  size s = n -> size t = n -> iff
     (exists (x : bitvector), size x = n /\ bv_uge (bv_udiv x s) t = true)
-    (bv_eq
-       (bv_and (bv_udiv (bv_mult s t) t) s)
-       s
-     = true).
+    (bv_eq (bv_and (bv_udiv (bv_mult s t) t) s) s = true).
 Proof.
   intros n s t Hs Ht.
   assert (Hudiv00 : forall m, bv_udiv (zeros m) (zeros m) = ones m).
@@ -3061,9 +3757,52 @@ Proof.
         rewrite HM_eq, Nat.mul_comm, Nat.div_mul; [lia | lia].
 Qed.
 
+
+(* t <=s 0 => min_s /u s <s t <=> (exists x, x /u s <s t) *)
+Theorem bvudiv_slt : forall (n : N), forall (s t : bitvector),
+  (size s) = n -> (size t) = n -> iff
+    (bv_sle t (zeros n) = true -> bv_slt (bv_udiv (signed_min n) s) t = true)
+    (exists (x : bitvector), (size x) = n /\ bv_slt (bv_udiv x s) t = true).
+Proof.
+Admitted.
+
+
+(* ~0 /u s >s t \/ max_s /u s >s t <=> (exists x, x /u s >s t) *)
+Theorem bvudiv_sgt : forall (n : N), forall (s t : bitvector),
+  (size s) = n -> (size t) = n -> iff
+    (bv_sgt (bv_udiv (bv_not (zeros n)) s) t = true \/
+     bv_sgt (bv_udiv (signed_max n) s) t = true)
+    (exists (x : bitvector), (size x) = n /\ bv_sgt (bv_udiv x s) t = true).
+Proof.
+Admitted.
+
+
+(* ((s * t) /u s = t) \/ (t <=s 0 => min_s /u s <s t) <=>
+   (exists x, x /u s <=s t) *)
+Theorem bvudiv_sle : forall (n : N), forall (s t : bitvector),
+  (size s) = n -> (size t) = n -> iff
+    (bv_eq (bv_udiv (bv_mult s t) s) t = true \/
+     bv_slt t (zeros n) = true -> bv_slt (bv_udiv (signed_min n) s) t = true)
+    (exists (x : bitvector), (size x) = n /\ bv_sle (bv_udiv x s) t = true).
+Proof.
+Admitted.
+
+
+(* (~0 /u s >=s t) \/ (max_s /u s >=s t) <=> x /u s >=s t *)
+Theorem bvudiv_sge : forall (n : N), forall (s t : bitvector),
+  (size s) = n -> (size t) = n -> iff
+    (bv_sge (bv_udiv (bv_not (zeros n)) s) t = true \/ 
+     bv_sge (bv_udiv (signed_max n) s) t = true)
+    (exists (x : bitvector), (size x) = n /\ bv_sge (bv_udiv x s) t = true).
+Proof.
+Admitted.
+
+
 (*------------------------------------------------------------*)
 
+
 (*-----------------------Division 2---------------------------*)
+
 
 (* n = 1 -> s & t = 0 ; otherwise True <=> (exists x, s /u x != t) *)
 Theorem bvudiv_neq2 : forall (n : N) (s t : bitvector),
