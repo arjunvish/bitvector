@@ -12,3 +12,11 @@ Theorem bv_ : forall (n : N), forall (s t : bitvector),
     (exists (x : bitvector), (size x) = n /\ ).
 Proof.
 Admitted.
+
+(*  <=> (exists x, s ++ x  t) *)
+Theorem bvconcat_ : forall (n_s n_t n_x: N), forall (s t : bitvector),
+  size s = n_s -> size t = n_t -> iff
+    ()
+    (exists (x : bitvector), size x = n_x /\ ).
+Proof.
+Admitted.

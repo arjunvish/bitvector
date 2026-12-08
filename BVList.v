@@ -110,7 +110,7 @@ Module Type BITVECTOR.
     (*unary operations*)
   Parameter bv_not    : forall n,     bitvector n -> bitvector n.
   Parameter bv_neg    : forall n,     bitvector n -> bitvector n.
-  Parameter bv_extr   : forall (i n0 n1 : N), bitvector n1 -> bitvector n0.
+  Parameter bv_extr   : forall (start offset n : N), bitvector n -> bitvector offset.
   Parameter nat2bv    : forall (n: nat) (s: N), bitvector s.
 
  (* Parameter bv_extr   : forall (n i j : N) {H0: n >= j} {H1: j >= i}, bitvector n -> bitvector (j - i). *)
@@ -217,7 +217,7 @@ Parameter bv_ashr_a  : bitvector -> bitvector -> bitvector.
 (*unary operations*)
 Parameter bv_not     : bitvector -> bitvector.
 Parameter bv_neg     : bitvector -> bitvector.
-Parameter bv_extr    : forall (i n0 n1: N), bitvector -> bitvector.
+Parameter bv_extr    : forall (start offset n: N), bitvector -> bitvector.
 
 
 (*Parameter bv_extr    : forall (n i j: N) {H0: n >= j} {H1: j >= i}, bitvector -> bitvector.*)
@@ -253,7 +253,7 @@ Axiom bv_shr_a_size  : forall n a b, size a = n -> size b = n -> size (bv_shr_a 
 Axiom bv_shl_a_size  : forall n a b, size a = n -> size b = n -> size (bv_shl_a a b) = n.
 Axiom bv_ashr_size   : forall n a b, size a = n -> size b = n -> size (bv_ashr a b) = n.
 Axiom bv_ashr_a_size : forall n a b, size a = n -> size b = n -> size (bv_ashr_a a b) = n.
-Axiom bv_extr_size   : forall i n0 n1 a, size a = n1 -> size (@bv_extr i n0 n1 a) = n0.
+Axiom bv_extr_size   : forall start offset n a, size a = n -> size (@bv_extr start offset n a) = offset.
 
 (*
 Axiom bv_extr_size   : forall n (i j: N) a (H0: n >= j) (H1: j >= i), 
@@ -4467,9 +4467,9 @@ Qed.
 Qed.
 
   (** bit-vector extraction *)
-  Definition bv_extr (i n0 n1: N) a : bitvector :=
-    if (N.ltb n1 (n0 + i)) then mk_list_false (nat_of_N n0)
-    else  extract a (nat_of_N i) (nat_of_N (n0 + i)).
+  Definition bv_extr (start offset n: N) a : bitvector :=
+    if (N.ltb n (offset + start)) then mk_list_false (nat_of_N offset)
+    else  extract a (nat_of_N start) (nat_of_N (offset + start)).
 
   Lemma not_ltb: forall (n0 n1 i: N), (n1 <? n0 + i)%N = false -> n1 >= n0 + i.
   Proof. intro n0.
