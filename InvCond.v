@@ -3804,10 +3804,18 @@ Admitted.
 (*-----------------------Division 2---------------------------*)
 
 
-(* n = 1 -> s & t = 0 ; otherwise True <=> (exists x, s /u x != t) *)
+(* s /u (s /u t) = t <=> (exists x, s /u x = t) *)
+Theorem bvudiv_eq2 : forall (n : N), forall (s t : bitvector),
+  (size s) = n -> (size t) = n -> iff
+    (bv_udiv s (bv_udiv s t) = t)
+    (exists (x : bitvector), (size x) = n /\ bv_udiv s x = t).
+Proof.
+Admitted.
+
+
+(* (size(s) = 1 => s & t = 0 ; size(s) != 1 => True) <=> (exists x, s /u x != t) *)
 Theorem bvudiv_neq2 : forall (n : N) (s t : bitvector),
-  size s = n -> size t = n ->
-  iff
+  size s = n -> size t = n -> iff
     (exists (x : bitvector), size x = n /\ bv_eq (bv_udiv s x) t = false)
     (if N.eq_dec n 1 then
        bv_eq (bv_and s t) (zeros n) = true
@@ -3883,11 +3891,57 @@ Proof.
         rewrite bv_udiv_zeros; [| exact Hs]. exact Hteq. }
 Qed.
 
-(* n = 1 -> s >s t ; n != 1 -> ( (s >=s 0 => s >s t) /\ (s <s 0 => (s >> 1) >s t) ) 
+
+(* 0 <u ~(-t & s) /\ 0 <u t <=> (exists x, s /u x <u t) *)
+Theorem bvudiv_ult2 : forall (n : N), forall (s t : bitvector),
+  (size s) = n -> (size t) = n -> iff
+    (bv_ult (zeros n) (bv_not (bv_and (bv_neg t) s)) = true /\
+     bv_ult (zeros n) t = true)
+    (exists (x : bitvector), (size x) = n /\ bv_ult (bv_udiv s x) t = true).
+Proof.
+Admitted.
+
+
+(* t <u ~0 <=> (exists x, s /u x >u t) *)
+Theorem bvudiv_ugt2 : forall (n : N), forall (s t : bitvector),
+  (size s) = n -> (size t) = n -> iff
+    (bv_ult t (bv_not (zeros n)) = true)
+    (exists (x : bitvector), (size x) = n /\ bv_ugt (bv_udiv s x) t = true).
+Proof.
+Admitted.
+
+
+(* 0 <u ~s | t <=> (exists x, s /u x <=u t) *)
+Theorem bvudiv_ule2 : forall (n : N), forall (s t : bitvector),
+  (size s) = n -> (size t) = n -> iff
+    (bv_ult (zeros n) (bv_or (bv_not s) t) = true)
+    (exists (x : bitvector), (size x) = n /\ bv_ule (bv_udiv s x) t = true).
+Proof.
+Admitted.
+
+
+(* True <=> (exists x, s /u x >=u t) *)
+Theorem bvudiv_uge2 : forall (n : N), forall (s t : bitvector),
+  (size s) = n -> (size t) = n -> iff
+    True
+    (exists (x : bitvector), (size x) = n /\ bv_uge (bv_udiv s x) t = true).
+Proof.
+Admitted.
+
+
+(* s <s t \/ t >=s 0 <=> (exists x, s /u x <s t) *)
+Theorem bvudiv_slt2 : forall (n : N), forall (s t : bitvector),
+  (size s) = n -> (size t) = n -> iff
+    (bv_slt s t = true \/ bv_sge t (zeros n) = true)
+    (exists (x : bitvector), (size x) = n /\ bv_slt (bv_udiv s x) t = true).
+Proof.
+Admitted.
+
+
+(* size(s) = 1 => s >s t ; size(s) != 1 => (s >=s 0 => s >s t /\ s <s 0 => (s >> 1) >s t)
    <=> (exists x, s /u x >s t) *)
 Theorem bvudiv_sgt2 : forall (n : N) (s t : bitvector),
-  size s = n -> size t = n ->
-  iff
+  size s = n -> size t = n -> iff
     (exists (x : bitvector), size x = n /\ bv_sgt (bv_udiv s x) t = true)
     (if N.eq_dec n 1 then
        bv_sgt s t = true
@@ -4001,11 +4055,31 @@ Proof.
   }
 Qed.
 
-(* n=1 -> s >=s t ; n!=1 -> (s >=s 0 => s >=s t) /\ (s <s 0 => s >> 1 >=s t) 
+
+(* t >=s ~0 \/ t >=s s <=> (exists x, s /u x <=s t) *)
+Theorem bvudiv_sle2 : forall (n : N), forall (s t : bitvector),
+  (size s) = n -> (size t) = n -> iff
+    (bv_sge t (bv_not (zeros n)) = true \/ bv_sge t s = true)
+    (exists (x : bitvector), (size x) = n /\ bv_sle (bv_udiv s x) t = true).
+Proof.
+Admitted.
+
+
+(* (s >=s 0 => s >=s t) /\ (s <s 0 => s >> 1 >=s t) <=> 
+   (exists x, s /u x >=s t) *)
+Theorem bvudiv_sge2 : forall (n : N), forall (s t : bitvector),
+  (size s) = n -> (size t) = n -> iff
+    (bv_sge s (zeros n) = true -> bv_sge s t = true /\ 
+     bv_slt s (zeros n) = true -> bv_sge (bv_shr s (one n)) t = true)
+    (exists (x : bitvector), (size x) = n /\ bv_sge (bv_udiv s x) t = true).
+Proof.
+Admitted.
+
+
+(* n = 1 => s >=s t ; n!=1 -> (s >=s 0 => s >=s t) /\ (s <s 0 => s >> 1 >=s t) 
   <=> (exists x, s /u x >=s t) *)
-Theorem bvudiv_sge2 : forall (n : N) (s t : bitvector),
-  size s = n -> size t = n ->
-  iff
+Theorem bvudiv_sge2_old : forall (n : N) (s t : bitvector),
+  size s = n -> size t = n -> iff
     (exists (x : bitvector), size x = n /\ bv_sge (bv_udiv s x) t = true)
     (if N.eq_dec n 1 then
        bv_sge s t = true
@@ -4120,14 +4194,70 @@ Proof.
   }
 Qed.
 
+
 (*------------------------------------------------------------*)
+
 
 (*-----------------------Remainder 1--------------------------*)
 
-(* ~t <s (-s | -t) <=> (exists x, (x urem s) <s t) *)
+
+(* ~(-s) >=u t <=> (exists x, x urem s = t) *)
+Theorem bvurem_eq : forall (n : N), forall (s t : bitvector),
+  (size s) = n -> (size t) = n -> iff
+    (bv_uge (bv_not (bv_neg s)) t = true)
+    (exists (x : bitvector), (size x) = n /\ bv_urem x s = t).
+Proof.
+Admitted.
+
+
+(* s != 1 \/ t != ~0 <=> (exists x, x urem s != t) *)
+Theorem bvurem_neq : forall (n : N), forall (s t : bitvector),
+  (size s) = n -> (size t) = n -> iff
+    (bv_eq s (one n) = false \/ bv_eq t (bv_not (zeros n)) = false)
+    (exists (x : bitvector), (size x) = n /\ bv_eq (bv_urem x s) t = false).
+Proof.
+Admitted.
+
+
+(* t != 0 <=> (exists x, x urem s <u t) *)
+Theorem bvurem_ult : forall (n : N), forall (s t : bitvector),
+  (size s) = n -> (size t) = n -> iff
+    (bv_eq t (zeros n) = false)
+    (exists (x : bitvector), (size x) = n /\ bv_ult (bv_urem x s) t = true).
+Proof.
+Admitted.
+
+
+(* t <u ~(-s) <=> (exists x, x mod s >u t) *)
+Theorem bvurem_ugt : forall (n : N), forall (s t : bitvector),
+  (size s) = n -> (size t) = n -> iff
+    (bv_ult t (bv_not (bv_neg s)) = true)
+    (exists (x : bitvector), (size x) = n /\ bv_ugt (bv_urem x s) t = true).
+Proof.
+Admitted.
+
+
+(* True <=> (exists x, x mod s <=u t) *)
+Theorem bvurem_ule : forall (n : N), forall (s t : bitvector),
+  (size s) = n -> (size t) = n -> iff
+    True
+    (exists (x : bitvector), (size x) = n /\ bv_ule (bv_urem x s) t = true).
+Proof.
+Admitted.
+
+
+(* ~(-s) >=u t <=> (exists x, x mod s >=u t) *)
+Theorem bvurem_uge : forall (n : N), forall (s t : bitvector),
+  (size s) = n -> (size t) = n -> iff
+    (bv_uge (bv_not (bv_neg s)) t = true)
+    (exists (x : bitvector), (size x) = n /\ bv_ule (bv_urem x s) t = true).
+Proof.
+Admitted.
+
+
+(* ~t <s (-s | -t) <=> (exists x, x urem s <s t) *)
 Theorem bvurem_slt : forall (n : N) (s t : bitvector),
-  size s = n -> size t = n ->
-  iff
+  size s = n -> size t = n -> iff
     (exists (x : bitvector), size x = n /\ bv_slt (bv_urem x s) t = true)
     (bv_slt 
        (bv_not t) 
@@ -4411,10 +4541,19 @@ Proof.
         -- exfalso. exact (Ht_ne_smin (eq_sym Heq)).
 Qed.
 
+
+(* t <s t - ((s | t) | -s) <=> (exists x, x urem s >s t) *)
+Theorem bvurem_sgt : forall (n : N), forall (s t : bitvector),
+  (size s) = n -> (size t) = n -> iff
+    (bv_slt t (bv_subt t (bv_or (bv_or s t) (bv_neg s))) = true)
+    (exists (x : bitvector), (size x) = n /\ bv_sgt (bv_urem x s) t = true).
+Proof.
+Admitted.
+
+
 (* ~0 <s -s & t <=> (exists x, x urem s <=s t) *)
 Theorem bvurem_sle : forall (n : N) (s t : bitvector),
-  size s = n -> size t = n ->
-  iff
+  size s = n -> size t = n -> iff
     (exists (x : bitvector), size x = n /\ bv_sle (bv_urem x s) t = true)
     (n = 0%N \/ bv_slt (bv_not (zeros n)) (bv_and (bv_neg s) t) = true).
 Proof.
@@ -4591,19 +4730,27 @@ Proof.
         apply zeros_sle_nonneg; [exact Ht | exact Hlast_t].
 Qed.
 
+
+(* t <s s \/ 0 >=s s <=> (exists x, x urem s >=s t) *)
+Theorem bvurem_sge : forall (n : N), forall (s t : bitvector),
+  (size s) = n -> (size t) = n -> iff
+    (bv_slt t s = true \/ bv_sge (zeros n) s = true)
+    (exists (x : bitvector), (size x) = n /\ bv_sge (bv_urem x s) t = true).
+Proof.
+Admitted.
+
+
 (*------------------------------------------------------------*)
 
+
 (*-----------------------Remainder 2--------------------------*)
- 
+
+
 (* (t + t - s) & s >=u t <=> (exists x, s urem x = t) *)
 Theorem bvurem_eq2 : forall (n : N) (s t : bitvector),
-  size s = n -> size t = n ->
-  iff
+  size s = n -> size t = n -> iff
     (exists (x : bitvector), size x = n /\ bv_eq (bv_urem s x) t = true)
-    (bv_uge 
-       (bv_and (bv_subt (bv_add t t) s) s) 
-       t
-     = true).
+    (bv_uge (bv_and (bv_subt (bv_add t t) s) s) t = true).
 Proof.
   intros n s t Hs Ht.
   assert (Hatt : size (bv_add t t) = n) by exact (bv_add_size Ht Ht).
@@ -4746,15 +4893,67 @@ Proof.
 Qed.
 
 
-(* (s >=s 0 => s >s t) /\ (s <s 0 => ((s - 1) >> 1) >s t) <=> (exists x, s urem x >s t) *)
+(* s != 0 \/ t != 0 <=> (exists x, s urem x != t) *)
+Theorem bvurem_neq2 : forall (n : N), forall (s t : bitvector),
+  (size s) = n -> (size t) = n -> iff
+    (bv_eq s (zeros n) = false \/ bv_eq t (zeros n) = false)
+    (exists (x : bitvector), (size x) = n /\ bv_eq (bv_urem s x) t = false).
+Proof.
+Admitted.
+
+
+(* t != 0 <=> (exists x, s urem x <u t) *)
+Theorem bvurem_ult2 : forall (n : N), forall (s t : bitvector),
+  (size s) = n -> (size t) = n -> iff
+    (bv_eq t (zeros n) = false)
+    (exists (x : bitvector), (size x) = n /\ bv_ult (bv_urem s x) t = true).
+Proof.
+Admitted.
+
+
+(* t <u s <=> (exists x, s urem x >u t) *)
+Theorem bvurem_ugt2 : forall (n : N), forall (s t : bitvector),
+  (size s) = n -> (size t) = n -> iff
+    (bv_ult t s = true)
+    (exists (x : bitvector), (size x) = n /\ bv_ugt (bv_urem s x) t = true).
+Proof.
+Admitted.
+
+
+(* True <=> (exists x, s urem x <=u t) *)
+Theorem bvurem_ule2 : forall (n : N), forall (s t : bitvector),
+  (size s) = n -> (size t) = n -> iff
+    True
+    (exists (x : bitvector), (size x) = n /\ bv_ule (bv_urem s x) t = true).
+Proof.
+Admitted.
+
+
+(* (t + t - s) & s >=u t \/ t <u s <=> (exists x, s urem x >=u t) *)
+Theorem bvurem_uge2 : forall (n : N), forall (s t : bitvector),
+  (size s) = n -> (size t) = n -> iff
+    (bv_uge (bv_and (bv_subt (bv_add t t) s) s) t = true \/ bv_ult t s = true)
+    (exists (x : bitvector), (size x) = n /\ bv_uge (bv_urem s x) t = true).
+Proof.
+Admitted.
+
+
+(* s <s t \/ 0 <s t <=> (exists x, s urem x <s t) *)
+Theorem bvurem_slt2 : forall (n : N), forall (s t : bitvector),
+  (size s) = n -> (size t) = n -> iff
+    (bv_slt s t = true \/ bv_slt (zeros n) t = true)
+    (exists (x : bitvector), (size x) = n /\ bv_slt (bv_urem s x) t = true).
+Proof.
+Admitted.
+
+
+(* (s >=s 0 => s >s t) /\ (s <s 0 => ((s - 1) >> 1) >s t) <=> 
+   (exists x, s urem x >s t) *)
 Theorem bvurem_sgt2 : forall (n : N) (s t : bitvector),
-  size s = n -> size t = n ->
-  iff
+  size s = n -> size t = n -> iff
     (exists (x : bitvector), size x = n /\ bv_sgt (bv_urem s x) t = true)
-    (
-      (bv_sge s (zeros n) = true -> bv_sgt s t = true) /\
-      (bv_slt s (zeros n) = true -> bv_sgt (bv_shr (bv_subt s (one n)) (one n)) t = true)
-    ).
+    ((bv_sge s (zeros n) = true -> bv_sgt s t = true) /\
+     (bv_slt s (zeros n) = true -> bv_sgt (bv_shr (bv_subt s (one n)) (one n)) t = true)).
 Proof.
   intros n s t Hs Ht.
   destruct (N.eq_dec n 0%N) as [Hn0 | Hn0].
@@ -4874,16 +5073,24 @@ Proof.
       rewrite bv_urem_zeros_s by exact Hs. exact Hsgt_s.
 Qed.
 
-(* (s >=s 0 => s >=s t) /\ ((s <s 0 /\ t >=s 0) => s - t >u t) <=> (exists x, s urem x >=s t) *)
+
+(* t <u min_s \/ t >=s s <=> (exists x, s urem x <=s t) *)
+Theorem bvurem_sle2 : forall (n : N), forall (s t : bitvector),
+  (size s) = n -> (size t) = n -> iff
+    (bv_ult t (signed_min n) = true \/ bv_sge t s = true)
+    (exists (x : bitvector), (size x) = n /\ bv_sle (bv_urem s x) t = true).
+Proof.
+Admitted.
+
+
+(* (s >=s 0 => s >=s t) /\ ((s <s 0 /\ t >=s 0) => s - t >u t) <=> 
+   (exists x, s urem x >=s t) *)
 Theorem bvurem_sge2 : forall (n : N) (s t : bitvector),
-  size s = n -> size t = n ->
-  iff
+  size s = n -> size t = n -> iff
     (exists (x : bitvector), size x = n /\ bv_sge (bv_urem s x) t = true)
-    (
-      (bv_sge s (zeros n) = true -> bv_sge s t = true) /\
-      ((bv_slt s (zeros n) = true /\ bv_sge t (zeros n) = true) -> 
-       bv_ugt (bv_subt s t) t = true)
-    ).
+    ((bv_sge s (zeros n) = true -> bv_sge s t = true) /\
+     ((bv_slt s (zeros n) = true /\ bv_sge t (zeros n) = true) -> 
+       bv_ugt (bv_subt s t) t = true)).
 Proof.
   intros n s t Hs Ht.
   destruct (N.eq_dec n 0%N) as [Hn0 | Hn0].
@@ -5068,5 +5275,6 @@ Proof.
       exists (zeros n). split; [apply zeros_size |].
       rewrite bv_urem_zeros_s by exact Hs. exact Hsge_s_t.
 Qed.
+
 
 (*------------------------------------------------------------*)
