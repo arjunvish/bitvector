@@ -898,7 +898,7 @@ Theorem bvadd_e_dep : forall (n : N), forall (s t : bitvector n),
   exists (x : bitvector n), bv_eq (bv_add x s) t = true.
 Proof. intros n s t.
   destruct s as (s, Hs). destruct t as (t, Ht).
-  specialize (InvCond.bvadd_e n s t (conj Hs Ht)); intros (x, (Hx, p)).
+  specialize (InvCond.bvadd_eq' n s t (conj Hs Ht)); intros (x, (Hx, p)).
   exists (@MkBitvector n x Hx).
   unfold bv_add, bv_eq, bv. cbn.
   now rewrite RAWBITVECTOR_LIST.bv_eq_reflect.

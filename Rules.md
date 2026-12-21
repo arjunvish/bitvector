@@ -5,18 +5,4 @@
 4. Internal lemmas, unless they are anonymous and not too big should be defined in BVList.v 
 5. Each theorem in InvCond and DepInvCond must correspond to an invertibility equivalence. 
 6. Line lengths must be consistent through InvCond and DepInvCond.
-
-Theorem bv_ : forall (n : N), forall (s t : bitvector),
-  (size s) = n -> (size t) = n -> iff
-    ()
-    (exists (x : bitvector), (size x) = n /\ ).
-Proof.
-Admitted.
-
-(*  <=> (exists x, s ++ x  t) *)
-Theorem bvconcat_ : forall (n_s n_t n_x: N), forall (s t : bitvector),
-  size s = n_s -> size t = n_t -> iff
-    ()
-    (exists (x : bitvector), size x = n_x /\ ).
-Proof.
-Admitted.
+7. The names of the lemmas should be consistent: bv<op_name>_<pred_name>. The left-to-right and right-to-left proofs should be internal to the equivalence proofs.
