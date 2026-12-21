@@ -5283,7 +5283,7 @@ Qed.
 Theorem bvconcat_eq : forall (n_s n_t : N), forall (s t : bitvector),
   size s = n_s -> size t = n_t -> iff
     (s = bv_extr 0 (n_s - 1) n_t t)
-    (exists (x : bitvector) (n_x : N), size x = n_x /\ bv_concat x s = t).
+    (exists (x : bitvector), size x = (n_t - n_s)%N /\ bv_concat x s = t).
 Proof.
 Admitted.
 
@@ -5292,7 +5292,7 @@ Admitted.
 Theorem bvconcat_neq : forall (n_s n_t : N), forall (s t : bitvector),
   size s = n_s -> size t = n_t -> iff
     True
-    (exists (x : bitvector) (n_x : N), size x = n_x /\ bv_eq (bv_concat x s) t = false).
+    (exists (x : bitvector), size x = (n_t - n_s)%N /\ bv_eq (bv_concat x s) t = false).
 Proof.
 Admitted.
 
@@ -5300,10 +5300,10 @@ Admitted.
 (* t[size(t) - 1 : size(t) - size(x)] = 0 => s <u t[size(s) - 1 : 0] <=> 
    (exists x, x ++ s <u t ) *)
 Theorem bvconcat_ult : forall (n_s n_t n_x : N), forall (s t : bitvector),
-  size s = n_s -> size t = n_t -> iff
+  size s = n_s -> size t = n_t -> n_x = (n_t - n_s)%N -> iff
     (bv_extr (n_t - n_x) (n_x - 1) n_t t = zeros (n_x - 1) -> 
      bv_ult s (bv_extr 0 (n_s - 1) n_t t) = true)
-    (exists (x : bitvector), size x = n_x /\ bv_ult (bv_concat x s) t = true).
+    (exists (x : bitvector), size x = n_x  /\ bv_ult (bv_concat x s) t = true).
 Proof.
 Admitted.
 
@@ -5311,7 +5311,7 @@ Admitted.
 (* t[size(t) - 1 : size(t) - size(x)] = ~0 => s >u t[size(s) - 1 : 0] <=> 
    (exists x, x ++ s >u t ) *)
 Theorem bvconcat_ugt : forall (n_s n_t n_x : N), forall (s t : bitvector),
-  size s = n_s -> size t = n_t -> iff
+  size s = n_s -> size t = n_t -> n_x = (n_t - n_s)%N -> iff
     (bv_extr (n_t - n_x) (n_x - 1) n_t t = bv_not (zeros (n_x - 1)) -> 
      bv_ugt s (bv_extr 0 (n_s - 1) n_t t) = true)
     (exists (x : bitvector), size x = n_x /\ bv_ugt (bv_concat x s) t = true).
@@ -5322,7 +5322,7 @@ Admitted.
 (* t[size(t) - 1 : size(t) - size(x)] = 0 => s <=u t[size(s) - 1 : 0] <=>
    (exists x, x ++ s <=u t) *)
 Theorem bvconcat_ule : forall (n_s n_t n_x : N), forall (s t : bitvector),
-  size s = n_s -> size t = n_t -> iff
+  size s = n_s -> size t = n_t -> n_x = (n_t - n_s)%N -> iff
     (bv_extr (n_t - n_x) (n_x - 1) n_t t = zeros (n_x - 1) ->
      bv_ule s (bv_extr 0 (n_s - 1) n_t t) = true)
     (exists (x : bitvector), size x = n_x /\ bv_ule (bv_concat x s) t = true).
@@ -5333,7 +5333,7 @@ Admitted.
 (* t[size(t) - 1 : size(t) - size(x)] = ~0 => s >=u t[size(s) - 1 : 0] <=>
    (exists x, x ++ s >=u t) *)
 Theorem bvconcat_uge : forall (n_s n_t n_x : N), forall (s t : bitvector),
-  size s = n_s -> size t = n_t -> iff
+  size s = n_s -> size t = n_t -> n_x = (n_t - n_s)%N -> iff
     (bv_extr (n_t - n_x) (n_x - 1) n_t t = bv_not (zeros (n_x - 1)) ->
      bv_uge s (bv_extr 0 (n_s - 1) n_t t) = true)
     (exists (x : bitvector), size x = n_x /\ bv_uge (bv_concat x s) t = true).
@@ -5344,7 +5344,7 @@ Admitted.
 (* t[size(t) - 1 : size(t) - size(x)] = min_s => s <u t[size(s) - 1 : 0] <=>
    (exists x, x ++ s <s t) *)
 Theorem bvconcat_slt : forall (n_s n_t n_x : N), forall (s t : bitvector),
-  size s = n_s -> size t = n_t -> iff
+  size s = n_s -> size t = n_t -> n_x = (n_t - n_s)%N -> iff
     (bv_extr (n_t - n_x) (n_x - 1) n_t t = signed_min (n_x - 1) ->
      bv_ult s (bv_extr 0 (n_s - 1) n_t t) = true)
     (exists (x : bitvector), size x = n_x /\ bv_slt (bv_concat x s) t = true).
@@ -5355,7 +5355,7 @@ Admitted.
 (* t[size(t) - 1 : size(t) - size(x)] = max_s => s >u t[size(s) - 1 : 0] <=>
    (exists x, x ++ s >s t) *)
 Theorem bvconcat_sgt : forall (n_s n_t n_x : N), forall (s t : bitvector),
-  size s = n_s -> size t = n_t -> iff
+  size s = n_s -> size t = n_t -> n_x = (n_t - n_s)%N -> iff
     (bv_extr (n_t - n_x) (n_x - 1) n_t t = signed_max (n_x - 1) ->
      bv_ugt s (bv_extr 0 (n_s - 1) n_t t) = true)
     (exists (x : bitvector), size x = n_x /\ bv_sgt (bv_concat x s) t = true).
@@ -5366,7 +5366,7 @@ Admitted.
 (* t[size(t) - 1 : size(t) - size(x)] = min_s => s <=u t[size(s) - 1 : 0] <=>
    (exists x, x ++ s <=s t) *)
 Theorem bvconcat_sle : forall (n_s n_t n_x : N), forall (s t : bitvector),
-  size s = n_s -> size t = n_t -> iff
+  size s = n_s -> size t = n_t -> n_x = (n_t - n_s)%N -> iff
     (bv_extr (n_t - n_x) (n_x - 1) n_t t = signed_min (n_x - 1) ->
      bv_ule s (bv_extr 0 (n_s - 1) n_t t) = true)
     (exists (x : bitvector), size x = n_x /\ bv_sle (bv_concat x s) t = true).
@@ -5377,7 +5377,7 @@ Admitted.
 (* t[size(t) - 1 : size(t) - size(x)] = max_s => s >=u t[size(s) - 1 : 0] <=>
    (exists x, x ++ s >=s t) *)
 Theorem bvconcat_sge : forall (n_s n_t n_x : N), forall (s t : bitvector),
-  size s = n_s -> size t = n_t -> iff
+  size s = n_s -> size t = n_t -> n_x = (n_t - n_s)%N -> iff
     (bv_extr (n_t - n_x) (n_x - 1) n_t t = signed_max (n_x - 1) ->
      bv_uge s (bv_extr 0 (n_s - 1) n_t t) = true)
     (exists (x : bitvector), size x = n_x /\ bv_sge (bv_concat x s) t = true).
@@ -5388,14 +5388,14 @@ Admitted.
 (*------------------------------------------------------------*)
 
 
-(*-----------------------Concatenation 1--------------------------*)
+(*-----------------------Concatenation 2--------------------------*)
 
 
 (* s = t[size(t) - 1 : size(t) - size(s)] <=> (exists x, s ++ x = t) *)
 Theorem bvconcat_eq2 : forall (n_s n_t : N), forall (s t : bitvector),
   size s = n_s -> size t = n_t -> iff
     (s = bv_extr (n_t - n_s) (n_s - 1) n_t t)
-    (exists (x : bitvector) (n_x : N), size x = n_x /\ bv_concat s x = t).
+    (exists (x : bitvector), size x = (n_t - n_s)%N /\ bv_concat s x = t).
 Proof.
 Admitted.
 
@@ -5404,7 +5404,7 @@ Admitted.
 Theorem bvconcat_neq2 : forall (n_s n_t : N), forall (s t : bitvector),
   size s = n_s -> size t = n_t -> iff
     True
-    (exists (x : bitvector) (n_x : N), size x = n_x /\ bv_eq (bv_concat s x) t = false).
+    (exists (x : bitvector), size x = (n_t - n_s)%N /\ bv_eq (bv_concat s x) t = false).
 Proof.
 Admitted.
 
@@ -5413,7 +5413,7 @@ Admitted.
     (s = t[size(t) - 1 : size(t) - size(s)] => t[size(x) - 1 : 0] != 0) <=> 
    (exists x, s ++ x <u t) *)
 Theorem bvconcat_ult2 : forall (n_s n_t n_x: N), forall (s t : bitvector),
-  size s = n_s -> size t = n_t -> iff
+  size s = n_s -> size t = n_t -> n_x = (n_t - n_s)%N -> iff
     (bv_ule s (bv_extr (n_t - n_s) (n_s - 1) n_t t) = true /\ 
      (s = (bv_extr (n_t - n_s) (n_s - 1) n_t t) ->
       bv_eq (bv_extr 0 (n_x - 1) n_t t) (zeros (n_x - 1)) = false))
@@ -5426,7 +5426,7 @@ Admitted.
     (s = t[size(t) - 1 : size(t) - size(s)] => t[size(x) - 1 : 0] != ~0) <=> 
    (exists x, s ++ x >u t) *)
 Theorem bvconcat_ugt2 : forall (n_s n_t n_x: N), forall (s t : bitvector),
-  size s = n_s -> size t = n_t -> iff
+  size s = n_s -> size t = n_t -> n_x = (n_t - n_s)%N -> iff
     (bv_uge s (bv_extr (n_t - n_s) (n_s - 1) n_t t) = true /\ 
      (s = (bv_extr (n_t - n_s) (n_s - 1) n_t t) ->
       bv_eq (bv_extr 0 (n_x - 1) n_t t) (bv_not (zeros (n_x - 1))) = false))
@@ -5438,7 +5438,7 @@ Admitted.
 (* s <=u t[size(t) - 1 : size(t) - size(s)] <=> 
    (exists x, s ++ x <=u t) *)
 Theorem bvconcat_ule2 : forall (n_s n_t n_x: N), forall (s t : bitvector),
-  size s = n_s -> size t = n_t -> iff
+  size s = n_s -> size t = n_t -> n_x = (n_t - n_s)%N -> iff
     (bv_ule s (bv_extr (n_t - n_s) (n_s - 1) n_t t) = true)
     (exists (x : bitvector), size x = n_x /\ bv_ule (bv_concat s x) t = true).
 Proof.
@@ -5448,7 +5448,7 @@ Admitted.
 (* s >=u t[size(t) - 1 : size(t) - size(s)] <=> 
    (exists x, s ++ x >=u t) *)
 Theorem bvconcat_uge2 : forall (n_s n_t n_x: N), forall (s t : bitvector),
-  size s = n_s -> size t = n_t -> iff
+  size s = n_s -> size t = n_t -> n_x = (n_t - n_s)%N -> iff
     (bv_uge s (bv_extr (n_t - n_s) (n_s - 1) n_t t) = true)
     (exists (x : bitvector), size x = n_x /\ bv_uge (bv_concat s x) t = true).
 Proof.
@@ -5459,7 +5459,7 @@ Admitted.
     (s = t[size(t) - 1 : size(t) - size(s)] => t[size(x) - 1 : 0] != 0) <=> 
    (exists x, s ++ x <s t) *)
 Theorem bvconcat_slt2 : forall (n_s n_t n_x: N), forall (s t : bitvector),
-  size s = n_s -> size t = n_t -> iff
+  size s = n_s -> size t = n_t -> n_x = (n_t - n_s)%N -> iff
     (bv_sle s (bv_extr (n_t - n_s) (n_s - 1) n_t t) = true /\ 
      (s = (bv_extr (n_t - n_s) (n_s - 1) n_t t) ->
       bv_eq (bv_extr 0 (n_x - 1) n_t t) (zeros (n_x - 1)) = false))
@@ -5472,7 +5472,7 @@ Admitted.
     (s = t[size(t) - 1 : size(t) - size(s)] => t[size(x) - 1 : 0] != ~0) <=> 
    (exists x, s ++ x <s t) *)
 Theorem bvconcat_sgt2 : forall (n_s n_t n_x: N), forall (s t : bitvector),
-  size s = n_s -> size t = n_t -> iff
+  size s = n_s -> size t = n_t -> n_x = (n_t - n_s)%N -> iff
     (bv_sge s (bv_extr (n_t - n_s) (n_s - 1) n_t t) = true /\ 
      (s = (bv_extr (n_t - n_s) (n_s - 1) n_t t) ->
       bv_eq (bv_extr 0 (n_x - 1) n_t t) (bv_not (zeros (n_x - 1))) = false))
@@ -5484,7 +5484,7 @@ Admitted.
 (* s <=s t[size(t) - 1 : size(t) - size(s)] <=> 
    (exists x, s ++ x <=s t) *)
 Theorem bvconcat_sle2 : forall (n_s n_t n_x: N), forall (s t : bitvector),
-  size s = n_s -> size t = n_t -> iff
+  size s = n_s -> size t = n_t -> n_x = (n_t - n_s)%N -> iff
     (bv_sle s (bv_extr (n_t - n_s) (n_s - 1) n_t t) = true)
     (exists (x : bitvector), size x = n_x /\ bv_sle (bv_concat s x) t = true).
 Proof.
@@ -5494,7 +5494,7 @@ Admitted.
 (* s >=s t[size(t) - 1 : size(t) - size(s)] <=> 
    (exists x, s ++ x >=s t) *)
 Theorem bvconcat_sge2 : forall (n_s n_t n_x: N), forall (s t : bitvector),
-  size s = n_s -> size t = n_t -> iff
+  size s = n_s -> size t = n_t -> n_x = (n_t - n_s)%N -> iff
     (bv_sge s (bv_extr (n_t - n_s) (n_s - 1) n_t t) = true)
     (exists (x : bitvector), size x = n_x /\ bv_sge (bv_concat s x) t = true).
 Proof.
