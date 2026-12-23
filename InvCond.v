@@ -5301,7 +5301,7 @@ Admitted.
    (exists x, x ++ s <u t ) *)
 Theorem bvconcat_ult : forall (n_s n_t n_x : N), forall (s t : bitvector),
   size s = n_s -> size t = n_t -> n_x = (n_t - n_s)%N -> iff
-    (bv_extr (n_t - n_x) (n_x - 1) n_t t = zeros (n_x - 1) -> 
+    (bv_extr (n_t - n_x) (n_t - 1) n_t t = zeros (n_x - 1) -> 
      bv_ult s (bv_extr 0 (n_s - 1) n_t t) = true)
     (exists (x : bitvector), size x = n_x  /\ bv_ult (bv_concat x s) t = true).
 Proof.
